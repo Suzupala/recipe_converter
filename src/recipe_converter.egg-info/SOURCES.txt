@@ -1,0 +1,8 @@
+README.md
+pyproject.toml
+src/recipe_converter.egg-info/PKG-INFO
+src/recipe_converter.egg-info/SOURCES.txt
+src/recipe_converter.egg-info/dependency_links.txt
+src/recipe_converter.egg-info/entry_points.txt
+src/recipe_converter.egg-info/requires.txt
+src/recipe_converter.egg-info/top_level.txt

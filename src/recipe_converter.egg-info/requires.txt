@@ -1,0 +1,6 @@
+rapidfuzz
+
+[dev]
+pytest
+mypy
+ruff
