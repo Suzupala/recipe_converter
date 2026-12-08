@@ -1,2 +1,0 @@
-[console_scripts]
-recipe-converter = recipe_converter.__main__:main
