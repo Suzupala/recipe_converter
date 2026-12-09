@@ -1,3 +1,4 @@
+from recipe_converter.matching import match_ingredient
 from recipe_converter.model import ParsedItem
 from recipe_converter.unit import extract_unit, parse_amount
 
@@ -32,7 +33,9 @@ def parse_line(
         amount = parse_amount(amount_text)
         unit, rest = extract_unit(words, unit_variants)
         text = " ".join(rest)
-        items.append(ParsedItem(amount=amount, raw = line, text = text, unit=unit))
+        item = ParsedItem(amount=amount, raw = line, text = text, unit=unit)
+        item.ingredient = match_ingredient(text, all_variants, variant_to_key)
+        items.append(item)
 
     for i in range(1,len(items)):
         if not items[i].ingredient and items[i-1].ingredient:
