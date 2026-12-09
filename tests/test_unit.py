@@ -12,6 +12,16 @@ def test_parse_amount_fraction() -> None:
 def test_parse_amount_mixed() -> None:
     assert parse_amount("1 1/2") == 1.5
 
+def test_parse_amount_decimal() -> None:
+    assert parse_amount("16.5") == 16.5
+
+
+def test_parse_amount_trailing_comma() -> None:
+    assert parse_amount("1,") == 1.0
+
+
+def test_parse_amount_paren() -> None:
+    assert parse_amount("(16.5") == 16.5
 
 def test_parse_amount_unicode() -> None:
     assert parse_amount("½") == 0.5

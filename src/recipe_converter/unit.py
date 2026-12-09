@@ -30,7 +30,13 @@ def parse_amount(s: str) -> float | None:
     total = 0.0
     try:
         for part in s.split():
-            total += float(Fraction(part))
+            clean = part.strip(",.();")
+            if not clean:
+                continue
+            if "/" in clean:
+                total += float(Fraction(part))
+            else:
+                total += float(clean)
     except (ValueError, ZeroDivisionError):
         return None
     return total
