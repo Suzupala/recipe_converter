@@ -17,6 +17,9 @@ recipe-converter = "recipe_converter.__main__:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+recipe_converter = ["py.typed"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 
