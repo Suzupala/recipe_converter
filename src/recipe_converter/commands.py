@@ -1,8 +1,9 @@
 import sys
 
-from recipe_converter.config import INGREDIENT_SYNONYMS
+from recipe_converter.config import INGREDIENT_SYNONYMS, PARSE_FAILURES
 from recipe_converter.display import print_recipe
 from recipe_converter.editor_ingredients import add_ingredient
+from recipe_converter.failure_log import log_failures, log_manual
 from recipe_converter.parser import parse_recipe
 from recipe_converter.state import Session
 
@@ -15,6 +16,7 @@ def cmd_new(session: Session) -> None:
             session.all_variants,
             session.variant_to_key,
             )
+    log_failures(session.items, PARSE_FAILURES)
     print_recipe(session.items)
 
 
@@ -34,7 +36,7 @@ def cmd_edit(session: Session) -> None:
         if not 0 < choice <= len(session.items):
             print("Line number out of bounds")
             continue
-        mode = input("d for density, i for ingredient: ").strip()
+        mode = input("l to log failed parse, d to edit density, i to edit ingredient: ").strip()
         if mode == "i":
             key = input("Input the ingredients canonical name: ")
             variant = input("Input name variant: ")
@@ -43,6 +45,9 @@ def cmd_edit(session: Session) -> None:
             print_recipe(session.items)
         elif mode == "d":
             print("not implemented")
+        elif mode == "l":
+            log_manual(session.items[choice-1], PARSE_FAILURES)
+            print(f"logged line {choice} as parse failure")
         else:
             print("invalid mode")
 
